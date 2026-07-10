@@ -1,0 +1,4 @@
+# FBVS_Server
+django
+django_rest_framework
+pillow

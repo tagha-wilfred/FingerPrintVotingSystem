@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+      {% include 'messages.html' %}
+      {% if elections %}
+          
+      <div class="col-3 bg-light p-4 border-right">
+        <!-- Left Sidebar - Search and List of Elections -->
+        <div class="input-group mb-3">
+          <input type="text" class="form-control" placeholder="Search elections">
+          <div class="input-group-append">
+            <button class="btn btn-outline-secondary" type="button">Search</button>
+          </div>
+        </div>
+        <div class="list-group">
+          
+          {% for election in elections %}
+          <a href="{% url 'elections' election_id=election.id %}" class="list-group-item list-group-item-action "> {{election.electionName}}</a>
+          {% endfor %}
+          
+   <!-- Add more election links here -->
+        </div>
+        <div class="mt-4 d-flex flex-column">
+          <a href="{% url 'addelection' %}" class="btn btn-primary mb-2">Add Election</a>
+        </div>
+      </div>
+
+      <div class="col-9 p-4 bg-light-blue">
+        <!-- Main Content Area -->
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <h3 class="mt-1 mb-1">{{elections_name}} - Posts</h3>
+          <div class="column">
+          {% if posts %}
+          <a href="{% url 'vote1' election=election_id %}" class="btn btn-primary">Start Vote</a>
+          {% endif%}
+          <a href="{% url 'addpost' election=election_id %}" class="btn btn-primary">Add Post</a>
+        </div>
+        </div>
+        <div class="accordion accordion-flush" id="accordionFlushExample">
+          {% include 'election_section.html' with post=posts %}
+        </div>  
+      </div>
+      {% else %}
+          <h3>No Elections</h3>
+          <a href="{% url 'addelection' %}" class="btn btn-primary">Add Election</a>
+      {% endif %}
+    </div>
+</div>
+
+  <!-- Include Bootstrap JS -->
+{% endblock %}

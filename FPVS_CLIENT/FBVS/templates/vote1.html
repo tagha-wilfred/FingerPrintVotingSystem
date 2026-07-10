@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="height: 80vh; width: 100vh;">
+  <div class="card shadow p-4 w-50">
+    <h1 class="text-center mb-4">Vote</h1>
+
+    {% include 'messages.html' %}
+
+    <form method="post" action="{% url 'vote1' election=election %}">
+      {% csrf_token %}
+      <div class="form-group">
+        
+        <label for="voter_id">Matricule</label>
+        <input type="text" class="form-control" id="voter_id" name="voter_id" required>
+      </div>
+      <div class="text-center">
+        <button type="submit" onclick="setTimeout(FbotonOn)" class="btn btn-primary mt-2">Vote</button>
+        <div class="text-center mt-2" id="fingerImage" ></div> 
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+

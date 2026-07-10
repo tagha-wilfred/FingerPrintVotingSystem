@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Choose Election to get election Results</h2>
+
+<div class="card p-4 ml-3 mr-3">
+    <div class="card-body">
+        <form action="{% url 'results1' %}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="election">Election Name</label> 
+                <select class="form-select" id="election", name="election">
+                    {% if elections %}
+                    <option selected>Select Election</option>
+                    {% for election in elections %}
+                    <option value={{election.id}}>{{election.electionName}}</option>
+                    {% endfor %} 
+                    {% else %} 
+                    <h6>No Elections to View Results</h6>
+                    {% endif %}
+
+                   
+                      </select>
+            </div>
+            <input type="submit" value="Submit" class="btn btn-primary mt-2">
+        </form>    
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+  
+    <div class="row flex-nowrap">
+        
+        
+        <div class="row mt-4">
+      <div class="col-3">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Student Management</h5>
+            <p class="card-text">Manage student information</p>
+            <a href="{% url 'students' %}" class="btn btn-primary">Manage Students</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-3">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Election Management</h5>
+            <p class="card-text">Manage election details.</p>
+            <a href="{% url 'elections' %}" class="btn btn-primary">Manage Elections</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-3">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Voting Portals</h5>
+            <p class="card-text">Manage and configure portals.</p>
+            <a href="{% url 'students' %}" class="btn btn-primary">Go to Voting Portals</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-3">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Election Results</h5>
+            <p class="card-text">View and analyze  results.</p>
+            <a href="{% url 'results1' %}" class="btn btn-primary">Go to Election Results</a>
+          </div>
+        </div>
+      </div>
+    </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Add Contestant</h2>
+<h5>{{election.electionName}}</h5>
+<h5>{{post.postName}}</h5>
+
+<div class="card p-4 ml-3 mr-3">
+    <div class="card-body">
+        <form action="{% url 'addcontestant' election=election.id post=post.id %}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="contestant">contestant</label> 
+                <select class="form-select" id="department", name="contestant">
+                    {% if students %}
+                    <option selected>Select Contestant</option>
+                    {% for student in students %}
+                    <option value={{student.matricule}}>{{student.name}}</option>
+                    {% endfor %} 
+                    {% else %} 
+                    <h6>No Student to Add</h6>
+                    {% endif %}
+
+                   
+                      </select>
+            </div>
+            <input type="submit" value="Submit" class="btn btn-primary mt-2">
+        </form>    
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,151 @@
+:root {
+    --primary-color: #0077b6; /* Blue */
+    --secondary-color: #333333; /* Black */
+    --background-color: #f2f2f2; /* Light gray */
+    --text-color: #333333; /* Black */
+    --success-color: #4caf50; /* Green */
+    --danger-color: #e53935; /* Red */
+    --font-family-primary: 'Roboto', sans-serif;
+    --font-size-heading1: 2rem;
+    --font-size-heading2: 1.5rem;
+    --font-size-body: 1rem;
+    --font-weight-bold: 700;
+  }
+
+  /* .wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+} */
+
+a[data-toggle="collapse"] {
+    position: relative;
+}
+
+.dropdown-toggle::after {
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+}
+
+.wrapper {
+    display: flex;
+    align-items: stretch;
+}
+
+#sidebar {
+    min-width: 250px;
+    max-width: 250px;
+    min-height: 100vh;
+}
+
+#sidebar.active {
+    margin-left: -250px;
+}
+@media (max-width: 768px) {
+    #sidebar {
+        margin-left: -250px;
+    }
+    #sidebar.active {
+        margin-left: 0;
+    }
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fafafa;
+}
+
+p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1em;
+    font-weight: 300;
+    line-height: 1.7em;
+    color: #999;
+}
+
+a, a:hover, a:focus {
+    color: #999;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+#sidebar {
+    /* don't forget to add all the previously mentioned styles here too */
+    /* background: #4e5256; */
+    background-color: #333333;
+    color: #fff;
+    transition: all 0.3s;
+}
+
+#sidebar .sidebar-header {
+    padding: 20px;
+    background: #468efa;
+    text-align: center;
+}
+
+#sidebar ul.components {
+    padding: 20px 0;
+    border-bottom: 1px solid #47748b;
+}
+
+#sidebar ul p {
+    color: #fff;
+    padding: 10px;
+}
+
+#sidebar ul li a {
+    padding: 10px;
+    font-size: 1.1em;
+    display: block;
+}
+#sidebar ul li a:hover {
+    color: #7386D5;
+    background: #fff;
+}
+
+#sidebar ul li.active > a, a[aria-expanded="true"] {
+    color: #fff;
+    background: #468efa;
+}
+ul ul a {
+    font-size: 0.9em !important;
+    padding-left: 30px !important;
+    background: #6d7fcc;
+}
+
+.candidate-card {
+    /* border-radius: 50%; */
+    overflow: hidden;
+    width: 200px;
+    height: 200px;
+    
+  }
+
+  .candidate-card img {
+    width: 100px;
+    height: 100px;
+    /* object-fit: cover; */
+    border-radius: 50%;
+  }
+
+  .candidate-card .card-body {
+    padding: 1rem;
+    background-color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    align-content: center;
+    
+  }
+
+  .candidate-card .btn {
+    font-size: 0.8rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .tetete{
+    overflow-x: scroll;
+  } 
+
+  

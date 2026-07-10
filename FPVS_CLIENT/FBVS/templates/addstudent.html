@@ -1,0 +1,78 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main class="container ">
+  {% include "messages.html" %}
+      <div class="col">
+        <div class="card">
+          <div class="card-header">
+            <h2>Add New Student</h2>
+          </div>
+          <div class="card-body">
+            <form method="post" action="{% url 'addstudent' %}", enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label for="matricule">Matricule:</label>
+                <input type="text" class="form-control" id="matricule" name="matricule" required>
+              </div>
+              <div class="form-group">
+                  <label for="level" class="form-label">Level</label>
+                  <select class="form-select" id="level", name="level">
+                    <option selected>Select level</option>
+                    <option value="Level200">Level200</option>
+                    <option value="Level300">Level300</option>
+                    <option value="Level400">Level400</option>
+                    <option value="Level500">Level500</option>
+                  </select>
+              </div>
+              <div class="form-group">
+                <label for="faculty">Faculty:</label>
+                <select class="form-select" id="faculty", name="faculty">
+                  <option selected>Select Faculty</option>
+                  <option value="FET">FET</option>
+                  <option value="COT">COT</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="department" class="form-label">Department</label>
+                <select class="form-select" id="department", name="department">
+                  <option selected>Select Department</option>
+                  <option value="Computer Engineering">Computer Engineering</option>
+                  <option value="Electrical Engineering">Electrical Engineering</option>
+                  <option value="Civil Engineering">Civil Engineering</option>
+                  <option value="Mechanical Engineering">Mechanical Engineering</option>
+                </select>
+               </div>
+              <div class="form-group">
+                <label for="picture">Picture:</label>
+                <input type="file" class="form-control-file" id="picture" name="picture" required>
+              </div>
+
+             
+              <div class="form-group">
+                <label for="gender">Gender:</label>
+                <select class="form-control" id="gender" name="gender" required>
+                  <option value="">Select Gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                 
+                </select>
+              </div>
+              <div class="col">
+              <button type="submit" onclick="setTimeout(FbotonOn)" class="btn btn-primary mt-2">Save Student</button>
+              <!-- <img  src="{% static 'image/placefinger.jpeg' %}" width="25" height="25"/>  -->
+              <div class="text-center" id="fingerImage" ></div> 
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  {% endblock %}

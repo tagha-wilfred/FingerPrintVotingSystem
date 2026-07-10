@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  {% csrf_token %}
+  <div class="container">
+    <h1 class="text-center mb-4">Results for {{ elections_name }}</h1>
+
+    <!-- President -->
+    {% for post in posts %}
+    <div class="row mb-4">
+      <div class="col-12 border">
+        <h2 class="mb-0 text-center">{{ post.postName }}</h2>
+        <div class="d-flex justify-content-around">
+          {% if post.contestants %}
+          {% for contestant in post.contestants %}
+          <div class="candidate-card">
+            <div class="card-body mt-0">
+              <row>
+                <img src={{ contestant.student.image }} />
+                <h5 class="card-title">{{ contestant.student.name.split.0 }}</h5>
+              </row>
+              <div class="form-check">
+                <label class=" form-control form-check-label btn-secondary ml-3 mr-3" for="vote_{{ post.id }}_{{ contestant.id }}">
+                    {{ contestant.voteCount }}
+                </label>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+          {% else %}
+          <h5>No Contestant</h5>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</form>
+ 
+{% endblock %}
+
